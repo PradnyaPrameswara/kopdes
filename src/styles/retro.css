@@ -1484,3 +1484,17 @@
     box-shadow: 6px 6px 0 var(--retro-red);
   }
 }
+
+/* Keep responsive <picture> wrappers layout-transparent and meet WCAG 2.5.8 target size */
+.retro-masthead picture,
+.retro-feature-media picture {
+  display: contents;
+}
+
+.retro-gallery-item figcaption a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 4px 8px 4px 0;
+  margin-right: 8px;
+}

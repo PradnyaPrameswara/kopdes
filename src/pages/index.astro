@@ -7,6 +7,7 @@ import prabowoPortrait from '@/assets/photos/presiden-prabowo-hormat.webp';
 import { cooperativeGallery, documentarySrcSet, featuredDocumentary, storefrontHero } from '@/data/visual-media';
 
 const featuredPhotos = cooperativeGallery;
+const featuredMobile = featuredDocumentary.image.replace(/\.webp$/, '-640.webp');
 
 const values = [
   { number: '01', title: 'Gotong Royong', description: 'Membangun usaha bersama agar manfaat ekonomi kembali kepada masyarakat desa.' },
@@ -24,6 +25,7 @@ const units = [
 <Layout
   title="Koperasi Merah Putih — Dari Desa, Untuk Indonesia"
   description="Mengenal Koperasi Desa/Kelurahan Merah Putih, gotong royong, unit usaha, dan kegiatan ekonomi masyarakat desa."
+  lcpImage={featuredDocumentary.image}
 >
   <Header />
 
@@ -59,26 +61,28 @@ const units = [
         <div class="retro-reference-zigzag" aria-hidden="true"></div>
 
         <figure class="retro-feature-media">
-          <a href="/#galeri" aria-label="Buka galeri dokumentasi Koperasi Merah Putih">
-            <img
-              src={featuredDocumentary.image}
-              srcset={documentarySrcSet(featuredDocumentary.image)}
-              sizes="(min-width: 901px) 450px, 90vw"
-              alt={featuredDocumentary.alt}
-              data-documented-image
-              data-fallback-src={storefrontHero.image}
-              data-fallback-srcset={documentarySrcSet(storefrontHero.image)}
-              data-fallback-license={storefrontHero.license}
-              data-fallback-license-url={storefrontHero.licenseUrl}
-              data-fallback-alt={storefrontHero.alt}
-              data-fallback-source={storefrontHero.source}
-              data-fallback-credit={storefrontHero.credit}
-              style={`object-position: ${featuredDocumentary.objectPosition ?? 'center'}`}
-              width="720"
-              height="480"
-              loading="eager"
-              decoding="async"
-            />
+          <a href="/#galeri">
+            <picture>
+              <source media="(min-width: 769px)" srcset={featuredDocumentary.image} />
+              <img
+                src={featuredMobile}
+                alt={featuredDocumentary.alt}
+                data-documented-image
+                data-fallback-src={storefrontHero.image}
+                data-fallback-srcset={documentarySrcSet(storefrontHero.image)}
+                data-fallback-license={storefrontHero.license}
+                data-fallback-license-url={storefrontHero.licenseUrl}
+                data-fallback-alt={storefrontHero.alt}
+                data-fallback-source={storefrontHero.source}
+                data-fallback-credit={storefrontHero.credit}
+                style={`object-position: ${featuredDocumentary.objectPosition ?? 'center'}`}
+                width="640"
+                height="427"
+                loading="eager"
+                decoding="async"
+                fetchpriority="high"
+              />
+            </picture>
             <span class="retro-feature-overlay">
               <strong>Koperasi Merah Putih</strong>
               <span>Dokumentasi Gerai &amp; Kegiatan</span>

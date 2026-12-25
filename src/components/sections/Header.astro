@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import logo from '@/assets/brand/logo-kopdes.webp';
-import { documentarySrcSet, storefrontHero } from '@/data/visual-media';
+import { storefrontHero } from '@/data/visual-media';
 
 // The reference has four large horizontal navigation items. Keep the utility routes in the footer.
 const navigation = [
@@ -14,29 +14,31 @@ const navigation = [
 const membershipLink = { label: 'Daftar Anggota', href: '/daftar' };
 
 const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const heroMobile = storefrontHero.image.replace(/\.webp$/, '-640.webp');
 ---
 <header class="retro-header" id="beranda">
   <div class="retro-masthead">
-    <img
-      class="retro-masthead-photo"
-      src={storefrontHero.image}
-      srcset={documentarySrcSet(storefrontHero.image)}
-      sizes="100vw"
-      loading="eager"
-      style={`object-position: ${storefrontHero.objectPosition ?? 'center'}`}
-      alt={storefrontHero.alt}
-      width="720"
-      height="480"
-      decoding="async"
-      fetchpriority="high"
-    />
+    <picture>
+      <source media="(min-width: 769px)" srcset={storefrontHero.image} />
+      <img
+        class="retro-masthead-photo"
+        src={heroMobile}
+        loading="eager"
+        style={`object-position: ${storefrontHero.objectPosition ?? 'center'}`}
+        alt={storefrontHero.alt}
+        width="640"
+        height="427"
+        decoding="async"
+        fetchpriority="low"
+      />
+    </picture>
     <div class="retro-masthead-overlay" aria-hidden="true"></div>
     <div class="retro-masthead-inner">
-      <a class="retro-brand-mark" href="/" aria-label="Koperasi Merah Putih, ke beranda">
+      <a class="retro-brand-mark" href="/">
         <span class="retro-brand-circle">
           <Image
             src={logo}
-            alt="Lambang Koperasi Desa Merah Putih"
+            alt=""
             width={130}
             height={100}
             widths={[100, 130, 260]}
