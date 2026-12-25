@@ -42,7 +42,9 @@ async function visit(directory) {
 }
 
 await visit(root);
+
 await writeFile(join(root, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
+
 await rm(join(root, 'CNAME'), { force: true });
 
 console.log('Prepared Pages /kopdes/ preview links in ' + updatedFiles + ' HTML documents.');
