@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { HelpCircle, MessageCircle, Sparkles } from "lucide-react"
+import { HelpCircle, Sparkles } from "lucide-react"
 import {
   Accordion,
   AccordionItem,
@@ -11,7 +11,6 @@ import { cn } from "@/lib/utils"
 
 export interface FaqAccordionProps {
   items?: FAQItem[];
-  whatsappNumber?: string;
   className?: string;
 }
 
@@ -50,7 +49,6 @@ function getCategoryBadgeLabel(category?: string): string {
 
 export function FaqAccordion({
   items = faqList,
-  whatsappNumber = "6281234567890",
   className,
 }: FaqAccordionProps) {
   const [activeCategory, setActiveCategory] = useState<FaqCategory>("semua");
@@ -62,13 +60,8 @@ export function FaqAccordion({
 
   const initialExpanded = filteredItems.length > 0 ? [filteredItems[0].question] : [];
 
-  const whatsappInquiryUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
-    "Halo Pengurus Koperasi Merah Putih, saya ingin menanyakan informasi lebih lanjut seputar layanan koperasi."
-  )}`;
-
   return (
     <div className={cn("w-full max-w-4xl mx-auto space-y-8", className)}>
-      {/* Category Filter Pills */}
       <div className="flex flex-wrap items-center justify-center gap-2" role="tablist" aria-label="Kategori Pertanyaan">
         {CATEGORY_FILTERS.map((cat) => {
           const isSelected = activeCategory === cat.id;
@@ -94,7 +87,6 @@ export function FaqAccordion({
         })}
       </div>
 
-      {/* Accordion Component */}
       <div className="rounded-2xl border border-border/80 bg-background p-2 sm:p-4 shadow-xs">
         <Accordion
           defaultValue={initialExpanded}
@@ -146,25 +138,21 @@ export function FaqAccordion({
         )}
       </div>
 
-      {/* WhatsApp Help CTA Card */}
       <div className="flex flex-col sm:flex-row items-center justify-between gap-4 rounded-2xl border border-brand-red/20 bg-linear-to-r from-surface via-background to-surface p-6 shadow-xs">
         <div className="space-y-1 text-center sm:text-left">
           <h4 className="font-heading text-base font-bold text-ink">
-            Masih Punya Pertanyaan Lain?
+            Butuh Informasi Terverifikasi?
           </h4>
           <p className="text-xs sm:text-sm text-muted">
-            Pengurus dan staf pelayanan Koperasi Merah Putih siap membantu Anda setiap hari kerja.
+            Konfirmasi langsung dengan pengurus koperasi atau pemerintah desa/kelurahan setempat.
           </p>
         </div>
 
         <a
-          href={whatsappInquiryUrl}
-          target="_blank"
-          rel="noopener noreferrer"
+          href="/lokasi"
           className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-xl bg-brand-red px-5 py-3 text-sm font-semibold text-white shadow-xs transition-all hover:bg-brand-red-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red active:scale-[0.99]"
         >
-          <MessageCircle className="size-4 shrink-0" />
-          <span>Tanya via WhatsApp</span>
+          <span>Lihat Sumber Resmi</span>
         </a>
       </div>
     </div>

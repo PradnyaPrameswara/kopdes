@@ -11,6 +11,12 @@ export interface ImpactStat {
   description: string;
 }
 
+export interface CreatorProfile {
+  name: string;
+  githubUrl: string;
+  linkedinUrl: string;
+}
+
 export interface SiteConfig {
   name: string;
   shortName: string;
@@ -36,6 +42,7 @@ export interface SiteConfig {
   };
   socialLinks: SocialLink[];
   impactStats: ImpactStat[];
+  creator: CreatorProfile;
   meta: {
     siteUrl: string;
     author: string;
@@ -72,9 +79,14 @@ export const siteConfig: SiteConfig = {
   },
   socialLinks: [],
   impactStats: [],
+  creator: {
+    name: 'Pradnya Prameswara',
+    githubUrl: 'https://github.com/PradnyaPrameswara',
+    linkedinUrl: 'https://www.linkedin.com/in/pradnyaprameswara/',
+  },
   meta: {
-    siteUrl: 'https://kopdesmerahputih.id',
-    author: 'KOPDES — proyek informasi independen',
+    siteUrl: 'https://kopdesmerahputih.web.id',
+    author: 'Pradnya Prameswara',
     themeColor: '#B91C1C',
     locale: 'id_ID',
   },

@@ -1,4 +1,4 @@
-name: Publish KOPDES GitHub Pages preview
+name: Deploy KOPDES to GitHub Pages
 
 on:
   push:
@@ -13,12 +13,6 @@ on:
       - 'pnpm-lock.yaml'
       - '.github/workflows/github-pages-preview.yml'
   workflow_dispatch:
-    inputs:
-      public_preview_approved:
-        description: "Public GitHub Pages URL is accessible even with noindex. Publish only after explicit approval."
-        required: true
-        type: boolean
-        default: false
 
 permissions:
   contents: read
@@ -26,12 +20,12 @@ permissions:
   id-token: write
 
 concurrency:
-  group: github-pages-preview
+  group: github-pages-deploy
   cancel-in-progress: false
 
 jobs:
   build:
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.public_preview_approved == true)
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -46,16 +40,18 @@ jobs:
       - run: pnpm lint
       - run: pnpm audit:rules
       - run: pnpm check
-      - run: KOPDES_PAGES_PREVIEW=true pnpm build
-      - run: node scripts/prepare-pages-preview.mjs
-      - run: node scripts/audit-pages-preview.mjs
+      - run: pnpm build
+      - run: pnpm audit:site
+      - run: node scripts/check-asset-budgets.mjs
+      - run: pnpm audit:release
+      - run: node scripts/audit-internal-links.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
 
   deploy:
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.public_preview_approved == true)
+    if: github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-24.04
     environment:

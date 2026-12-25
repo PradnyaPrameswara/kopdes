@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 190" width="260" height="190" role="img" aria-label="Ilustrasi penunjuk arah desa untuk halaman 404">
+  <rect width="260" height="190" rx="14" fill="#FFF0CF"/>
+  <path d="M0 152 Q65 134 130 148 T260 142 L260 190 L0 190 Z" fill="#E9D6B0"/>
+  <path d="M0 166 Q75 154 145 166 T260 160 L260 190 L0 190 Z" fill="#065366" opacity="0.16"/>
+  <g transform="translate(32 98)">
+    <polygon points="0,30 28,8 56,30" fill="#B91C1C"/>
+    <rect x="7" y="30" width="42" height="24" fill="#FFFFFF" stroke="#065366" stroke-width="2.5"/>
+    <rect x="22" y="39" width="12" height="15" fill="#065366"/>
+  </g>
+  <g transform="translate(184 106)">
+    <polygon points="0,24 22,6 44,24" fill="#065366"/>
+    <rect x="6" y="24" width="32" height="20" fill="#FFFFFF" stroke="#065366" stroke-width="2.5"/>
+    <rect x="17" y="31" width="10" height="13" fill="#B91C1C"/>
+  </g>
+  <rect x="124" y="30" width="12" height="132" rx="3" fill="#043947"/>
+  <circle cx="130" cy="26" r="10" fill="#EEBD70" stroke="#043947" stroke-width="3"/>
+  <g>
+    <polygon points="58,46 176,46 192,62 176,78 58,78" fill="#B91C1C" stroke="#043947" stroke-width="3" stroke-linejoin="round"/>
+    <text x="120" y="68" text-anchor="middle" fill="#FFFFFF" font-family="system-ui,-apple-system,sans-serif" font-size="18" font-weight="900" letter-spacing="2">404</text>
+  </g>
+  <g>
+    <polygon points="84,88 202,88 202,116 84,116 70,102" fill="#065366" stroke="#043947" stroke-width="3" stroke-linejoin="round"/>
+    <text x="142" y="107" text-anchor="middle" fill="#FFF0CF" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="800" letter-spacing="1">BERANDA</text>
+  </g>
+  <circle cx="52" cy="40" r="11" fill="#EEBD70" opacity="0.85"/>
+  <path d="M196 34 L208 26 L220 34" fill="none" stroke="#065366" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
+</svg>
