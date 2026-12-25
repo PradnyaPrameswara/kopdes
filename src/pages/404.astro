@@ -1,0 +1,87 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Header from '@/components/sections/Header.astro';
+import Footer from '@/components/sections/Footer.astro';
+import { siteConfig } from '@/data/site.config';
+
+const helpfulRoutes = [
+  {
+    href: '/tentang',
+    title: 'Sejarah Kami',
+    description: 'Mengenal latar belakang dan dasar regulasi program koperasi desa.',
+  },
+  {
+    href: '/tujuan',
+    title: 'Budaya & Nilai',
+    description: 'Prinsip gotong royong, keterbukaan, dan arah pengembangan ekonomi desa.',
+  },
+  {
+    href: '/gerai',
+    title: 'Gerai & Layanan',
+    description: 'Contoh unit usaha yang dapat dikembangkan koperasi sesuai kebutuhan daerah.',
+  },
+  {
+    href: '/keanggotaan',
+    title: 'Keanggotaan',
+    description: 'Panduan awal memahami hak, kewajiban, dan tata kelola anggota.',
+  },
+  {
+    href: '/lokasi',
+    title: 'Lokasi & Sumber Resmi',
+    description: 'Tautan portal pemerintah dan panduan memverifikasi pengurus setempat.',
+  },
+  {
+    href: '/faq',
+    title: 'Tanya Jawab (FAQ)',
+    description: 'Jawaban ringkas mengenai keanggotaan, SHU, dan unit usaha koperasi.',
+  },
+];
+---
+<Layout
+  title={`Halaman Tidak Ditemukan (404) - ${siteConfig.name}`}
+  description="Halaman yang Anda cari tidak tersedia atau telah dipindahkan. Kembali ke beranda Koperasi Desa/Kelurahan Merah Putih atau jelajahi halaman informasi utama."
+  noindex={true}
+  includeCanonical={false}
+>
+  <Header />
+
+  <section class="retro-404-section" aria-labelledby="not-found-heading">
+    <div class="retro-page-container">
+      <div class="retro-404-card">
+        <span class="retro-404-badge">Galat 404</span>
+        <img
+          src="/images/brand/404-signpost.svg"
+          alt="Ilustrasi penunjuk arah desa yang menandakan halaman tidak ditemukan"
+          width="260"
+          height="190"
+          loading="eager"
+          decoding="async"
+          class="retro-404-illustration"
+        />
+        <h1 id="not-found-heading" class="retro-404-title">Halaman Tidak Ditemukan</h1>
+        <div class="retro-404-rule" aria-hidden="true"></div>
+        <p class="retro-404-copy">
+          Maaf, alamat yang Anda tuju tidak tersedia atau telah berubah. Anda dapat kembali ke beranda atau memilih salah satu halaman informasi di bawah ini.
+        </p>
+        <div class="retro-actions">
+          <a href="/" class="retro-button retro-button-red">Kembali ke Beranda</a>
+          <a href="/gerai" class="retro-button retro-button-outline">Lihat Gerai &amp; Layanan</a>
+        </div>
+      </div>
+
+      <div class="retro-404-routes" aria-labelledby="helpful-routes-heading">
+        <h2 id="helpful-routes-heading" class="retro-404-routes-title">Halaman yang Mungkin Anda Cari</h2>
+        <div class="retro-404-grid">
+          {helpfulRoutes.map((route) => (
+            <a href={route.href} class="retro-404-link-card">
+              <strong>{route.title}</strong>
+              <span>{route.description}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+</Layout>

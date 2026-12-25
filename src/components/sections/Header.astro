@@ -13,7 +13,7 @@ const navigation = [
 
 const membershipLink = { label: 'Daftar Anggota', href: '/daftar' };
 
-const currentPath = Astro.url.pathname;
+const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
 ---
 <header class="retro-header" id="beranda">
   <div class="retro-masthead">
@@ -34,7 +34,17 @@ const currentPath = Astro.url.pathname;
     <div class="retro-masthead-inner">
       <a class="retro-brand-mark" href="/" aria-label="Koperasi Merah Putih, ke beranda">
         <span class="retro-brand-circle">
-          <Image src={logo} alt="Lambang Koperasi Desa Merah Putih" width={130} height={100} loading="eager" />
+          <Image
+            src={logo}
+            alt="Lambang Koperasi Desa Merah Putih"
+            width={130}
+            height={100}
+            widths={[100, 130, 260]}
+            sizes="130px"
+            quality={85}
+            loading="eager"
+            decoding="async"
+          />
         </span>
         <span class="retro-brand-name">
           <span class="retro-brand-topline">Koperasi Desa / Kelurahan</span>
@@ -57,7 +67,7 @@ const currentPath = Astro.url.pathname;
         {navigation.map((link) => (
           <a href={link.href} aria-current={currentPath === link.href ? 'page' : undefined}>{link.label}</a>
         ))}
-        <a href={membershipLink.href}>{membershipLink.label}</a>
+        <a href={membershipLink.href} aria-current={currentPath === membershipLink.href ? 'page' : undefined}>{membershipLink.label}</a>
       </div>
     </details>
   </nav>

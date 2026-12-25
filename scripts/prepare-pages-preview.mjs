@@ -1,4 +1,4 @@
-import { readFile, readdir, writeFile } from 'node:fs/promises';
+import { readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 const base = '/kopdes/';
@@ -12,7 +12,7 @@ function prefix(url) {
 }
 
 function rewriteHtml(html) {
-  return html.replace(/(\b(?:href|src|srcset|data-fallback-src|data-fallback-srcset|content)\s*=\s*)(["'])(.*?)\2/g, (match, key, quote, value) => {
+  return html.replace(/(\b(?:href|src|srcset|imagesrcset|data-fallback-src|data-fallback-srcset|content)\s*=\s*)(["'])(.*?)\2/g, (match, key, quote, value) => {
     if (key.trim().startsWith('content') || (!value.startsWith('/') && !value.includes(', /'))) return match;
 
     const rewritten = value.includes(', ')
@@ -42,5 +42,7 @@ async function visit(directory) {
 }
 
 await visit(root);
+await writeFile(join(root, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
+await rm(join(root, 'CNAME'), { force: true });
 
 console.log('Prepared Pages /kopdes/ preview links in ' + updatedFiles + ' HTML documents.');

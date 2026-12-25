@@ -1,0 +1,120 @@
+---
+import { faqList } from '@/data/faq';
+
+const categories = [
+  { id: 'semua', label: 'Semua Pertanyaan' },
+  { id: 'keanggotaan', label: 'Keanggotaan' },
+  { id: 'belanja', label: 'Gerai & Belanja' },
+  { id: 'pertanian', label: 'Hasil Panen' },
+  { id: 'shu', label: 'Bagi Hasil (SHU)' },
+  { id: 'kesehatan', label: 'Klinik Desa' },
+] as const;
+
+function getCategoryLabel(category?: string): string {
+  switch (category) {
+    case 'keanggotaan':
+      return 'Keanggotaan';
+    case 'belanja':
+      return 'Belanja & Gerai';
+    case 'pertanian':
+      return 'Hasil Tani';
+    case 'shu':
+      return 'SHU & Dividen';
+    case 'kesehatan':
+      return 'Klinik & Obat';
+    default:
+      return 'Umum';
+  }
+}
+---
+<div class="retro-faq-root" data-faq-root>
+  <div class="retro-faq-filters" role="tablist" aria-label="Kategori Pertanyaan">
+    {categories.map((cat, idx) => (
+      <button
+        type="button"
+        role="tab"
+        class="retro-faq-pill"
+        data-faq-filter={cat.id}
+        aria-selected={idx === 0 ? 'true' : 'false'}
+      >
+        {cat.label}
+      </button>
+    ))}
+  </div>
+
+  <div class="retro-faq-list" data-faq-list>
+    {faqList.map((item, index) => (
+      <details
+        class="retro-faq-item"
+        data-faq-category={item.category ?? 'umum'}
+        open={index === 0}
+      >
+        <summary class="retro-faq-summary">
+          <span class="retro-faq-summary-main">
+            <span class="retro-faq-index" aria-hidden="true">{index + 1}</span>
+            <span class="retro-faq-meta">
+              <span>{item.question}</span>
+              <span class="retro-faq-category">Kategori: {getCategoryLabel(item.category)}</span>
+            </span>
+          </span>
+          <span class="retro-faq-chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="retro-faq-answer">
+          <p>{item.answer}</p>
+        </div>
+      </details>
+    ))}
+  </div>
+
+  <div class="retro-faq-help">
+    <div>
+      <h3>Butuh Verifikasi Lebih Lanjut?</h3>
+      <p>
+        Hubungi pengurus koperasi atau pemerintah desa/kelurahan setempat untuk memastikan syarat, alamat, dan layanan aktif di wilayah Anda.
+      </p>
+    </div>
+    <div class="retro-actions">
+      <a href="/daftar" class="retro-button retro-button-red">Panduan Pendaftaran</a>
+      <a href="/lokasi" class="retro-button retro-button-outline">Sumber Resmi</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  const faqRoot = document.querySelector('[data-faq-root]');
+
+  if (faqRoot instanceof HTMLElement) {
+    const buttons = [...faqRoot.querySelectorAll('[data-faq-filter]')];
+    const items = [...faqRoot.querySelectorAll('[data-faq-category]')];
+
+    for (const button of buttons) {
+      if (!(button instanceof HTMLButtonElement)) continue;
+
+      button.addEventListener('click', () => {
+        const selected = button.dataset.faqFilter ?? 'semua';
+
+        for (const tab of buttons) {
+          if (tab instanceof HTMLButtonElement) {
+            tab.setAttribute('aria-selected', tab === button ? 'true' : 'false');
+          }
+        }
+
+        let firstVisibleOpened = false;
+
+        for (const item of items) {
+          if (!(item instanceof HTMLDetailsElement)) continue;
+
+          const matches = selected === 'semua' || item.dataset.faqCategory === selected;
+          item.hidden = !matches;
+
+          if (matches && !firstVisibleOpened) {
+            item.open = true;
+            firstVisibleOpened = true;
+          } else if (!matches) {
+            item.open = false;
+          }
+        }
+      });
+    }
+  }
+</script>

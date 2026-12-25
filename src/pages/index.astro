@@ -35,9 +35,13 @@ const units = [
             <Image
               src={prabowoPortrait}
               alt="Foto dokumentasi Presiden Prabowo Subianto, bukan dukungan terhadap website ini"
-              width={600}
+              width={480}
+              widths={[200, 320, 480]}
+              sizes="(max-width: 640px) 160px, 240px"
+              quality={80}
               class="retro-president-photo"
               loading="eager"
+              decoding="async"
             />
             <figcaption class="sr-only">Prabowo Subianto, Presiden Republik Indonesia. Foto dokumentasi, bukan kutipan atau dukungan terhadap situs konsep ini.</figcaption>
           </figure>

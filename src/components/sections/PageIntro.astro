@@ -1,10 +1,33 @@
 ---
+import { siteConfig } from '@/data/site.config';
+
 interface Props {
   title: string;
   description: string;
 }
 
 const { title, description } = Astro.props;
+const siteUrl = import.meta.env.SITE ?? siteConfig.meta.siteUrl;
+const siteRoot = new URL(import.meta.env.BASE_URL, siteUrl);
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Beranda',
+      item: siteRoot.href,
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: title,
+      item: Astro.url.href,
+    },
+  ],
+};
 ---
 <section class="retro-interior-banner" aria-labelledby="retro-interior-heading">
   <div class="retro-page-container retro-interior-content">
@@ -16,4 +39,5 @@ const { title, description } = Astro.props;
     <div class="retro-interior-rule" aria-hidden="true"></div>
     <p class="retro-interior-subtitle">{description}</p>
   </div>
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
 </section>
